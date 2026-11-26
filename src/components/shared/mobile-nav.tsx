@@ -147,7 +147,7 @@ export function MobileNav({ onNavigate }: Props) {
           </Button>
         </div>
 
-        <p className="mt-6 text-xs text-muted-foreground">PSEB Registered Freelancer • 2025–2026</p>
+        <p className="mt-6 text-xs text-muted-foreground">PSEB Registered Freelancer • Since 2025</p>
       </SheetContent>
     </Sheet>
   );

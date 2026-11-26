@@ -1,16 +1,82 @@
-.certificateSection {
-  position: relative;
+﻿.certificateSection { position: relative; }
+.credentialsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
 }
-.certificateCard {
-  height: 100%;
+.registrationCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  overflow: hidden;
+  min-width: 0;
+}
+.preview {
+  display: block;
+  position: relative;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: var(--surface-elevated);
+  border-right: 1px solid var(--border);
+}
+.preview:focus-visible { outline-offset: -4px; }
+.certificateImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.375rem;
+  box-shadow: 0 8px 24px #00000012;
+}
+.previewHint {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--primary);
+  font-size: 0.75rem;
+  box-shadow: 0 2px 8px #0000000a;
+}
+.registrationDetails {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  min-width: 0;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 5%, var(--card)), var(--card) 65%);
 }
-.credentialButton {
-  color: var(--primary);
+.cardHeading {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 1.25rem;
 }
-.credentialPill {
-  color: var(--muted-foreground);
+.issuer { margin-bottom: 0.5rem; color: var(--muted-foreground); font-size: 0.75rem; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; }
+.title { max-width: 20ch; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.15; }
+.registrationMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 1.5rem 0;
+  padding: 1rem 1.125rem;
   background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+.registrationMeta dt { color: var(--muted-foreground); font-size: 0.75rem; margin-bottom: 0.25rem; }
+.registrationMeta dd { font-size: 0.875rem; font-weight: 500; overflow-wrap: anywhere; }
+.description { margin-top: 0.75rem; color: var(--muted-foreground); font-size: 0.875rem; line-height: 1.75; }
+.cardFooter { display: flex; flex-direction: column; gap: 1rem; margin-top: auto; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.footerLabel { color: var(--muted-foreground); font-size: 0.75rem; }
+.skillTags { display: flex; flex-wrap: wrap; gap: 0.5rem; color: var(--muted-foreground); }
+.credentialButton { width: 100%; max-width: 100%; justify-content: flex-start; color: var(--primary); }
+.credentialButton svg:last-child { margin-left: auto; }
+.credentialPill { color: var(--secondary-foreground); background: var(--secondary); }
+@media (max-width: 767px) {
+  .credentialsGrid { grid-template-columns: minmax(0, 1fr); }
+  .registrationCard { grid-template-columns: minmax(0, 1fr); }
+  .preview { border-right: 0; border-bottom: 1px solid var(--border); }
+  .registrationDetails { padding: 1.25rem; }
 }
